@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Secret Santa Game</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Finger+Paint&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+</head>
+
+<body>
+
+  <div id="game"> <!-- Whole section -->
+    <div id="bg-blur"></div>
+    <div id="scene"> <!-- Game section -->
+      <!-- Window section -->
+      <div id="window-wrapper">
+        <div id="snow"></div>
+        <img id="window-closed" class="obj" src="pictures/WindowClosed.png">
+        <img id="window-open" class="obj hidden" src="pictures/WindowOpen.png">
+        <img id="window-cat" src="pictures/Cat.png">
+        <div id="cat-bubble" class="hidden">
+          Meow! I like that snowman
+        </div> 
+      </div>
+      <!-- Tree section -->
+      <div id="tree">
+        <img src="pictures/NewYearTree.png" style="transform: scale(1.4);">
+        <img src="pictures/Lights.png" id="tree-lights">
+      </div>
+      <!-- Present under tree, not locked one -->
+      <img id="present2" class="obj present" src="pictures/present2.png" data-type="dialogue"
+        data-text="Anyways, last digit is 0" data-x="30" data-y="-130">
+      <img id="present1" class="obj present" src="pictures/present1.png" data-type="dialogue"
+        data-text="if two right handed people kill each other, then who is left" data-x="30" data-y="-80">
+      <img id="present3" class="obj present" src="pictures/present3.png" data-type="link" data-text="Cat videos!!!"
+        data-url="https://www.youtube.com/watch?v=dQw4w9WgXcQ">
+      <img id="present4" class="obj present" src="pictures/present4.png" data-type="paper"
+        data-image="pictures/Job.png">
+      <div id="present-bubble" class="hidden">
+        <p id="bubble-text"></p>
+        <a id="bubble-link" href="#" target="_blank" class="hidden">Open Link</a>
+      </div>
+      <div id="present-paper-overlay" class="hidden">
+        <div class="paper-container">
+          <img id="paper-display-img" src="">
+          <button id="close-paper">Close</button>
+        </div>
+      </div>
+
+      <!-- Objects on the wall -->
+      <div id="clock-wrapper">
+        <div id="clock-secret">Meowl is watching u</div>
+        <img id="clock" class="obj" src="pictures/clock.png">
+      </div>
+      <div id="painting-wrapper">
+        <div id="painting-secret">Some answers hide behind, but not in this one</div>
+        <img id="painting" src="pictures/Painting.png" class="obj">
+      </div>
+      <div id="poster1-wrapper">
+        <div id="poster1-secret">Let the snowman lead</div>
+        <img id="poster1" class="obj" src="pictures/poster1.png">
+      </div>
+      <div id="poster2-wrapper">
+        <div id="poster2-secret">5</div>
+        <img id="poster2" class="obj" src="pictures/poster2.png">
+      </div>
+      <!-- Shelf section -->
+      <img id="shelf-closed" class="obj" src="pictures/ShelfClosed.png">
+      <img id="shelf-open" class="obj hidden" src="pictures/ShelfOpen.png">
+      <div id="shelf-hitbox"></div>
+      <!-- Books inside shelf section -->
+      <div id="shelf-books-container" class="hidden">
+        <img id="book-analysis" class="obj book pos-analysis" src="pictures/Book1.png" data-text="Well read this carefully, I want to explain this in as much detail as possible.First of all, you must understand that everything in the world, whether natural or artificial, always has its place,
+                 nothing happens irrationally, and everything can be explained logically.I'm ready to give you examples from everyday life. But in this case, i will give u simple scientific explanation, I must say that there is the most obvious explanation, and the answer is that there was no reason to read this book.
+                 Why would u even open Physics book, there nothing i just wasted your time with bunch of random words">
+        <img id="book-physics" class="obj book pos-physics" src="pictures/Book2.png" data-text="I split in half and lose nothing.
+      Turn me on my side, and I become the symbol of forever.
+       I am made of two perfect loops,
+       sitting quietly in the third seat of your journey. PART I">
+
+        <img id="book-differential" class="obj book pos-differential" src="pictures/Book3.png" data-text="If you are reading this,
+        you are already looking where you shouldn't.
+        
+        The room does not hide numbers.
+        It punishes those who invent them.
+
+        Count only what can be opened.
+        Closed things stay silent. PART II ">
+      </div>
+      <div id="book-overlay" class="hidden">
+        <div id="book-open-view">
+          <div class="book-page-left">
+            <p id="book-view-text-left"></p>
+          </div>
+          <div class="book-page-right">
+            <p id="book-view-text-right"></p>
+            <button id="book-close-btn">Close</button>
+          </div>
+        </div>
+      </div>
+      <!-- Chests on the shelf -->
+      <img id="box1" class="obj" src="pictures/Box1.png">
+      <img id="box1-open" class="obj hidden" src="pictures/Box1Open.png">
+      <img id="paper1" class="obj hidden paper" src="pictures/Paper.png" data-text="“Not first.
+      Not last.
+      Somewhere before the endless one. (Position)”"> 
+
+      <img id="box2" class="obj" src="pictures/Box2.png">
+      <img id="box2-open" class="obj hidden" src="pictures/Box2Open.png">
+      <img id="paper2" class="obj hidden paper" src="pictures/Paper.png" data-text="I am even.
+      I am smaller than the loops.
+      I am almost here —
+      give it ten minutes. (Digit)">
+      <!-- Locked present section -->
+      <img id="locked-present" class="obj present-glow" src="pictures/LockedPresent.png">
+      <img id="locked-present-open" class="obj hidden" src="pictures/OpenPresent.png">
+      <img id="inner-paper-item" class="obj hidden present-glow" src="pictures/LockedPaper.png">
+      <div id="keypad-overlay" class="hidden">
+        <div class="keypad-box">
+          <h3 style="font-size: 20px;color:#5d4037;">Enter 4-Digit Code</h3>
+          <input type="text" id="code-input" maxlength="4" placeholder="0000">
+          <div class="keypad-buttons">
+            <button id="submit-code" class="pixel-button">Unlock</button>
+            <button id="close-keypad" class="pixel-button">Cancel</button>
+          </div>
+          <p id="keypad-error" class="hidden">Incorrect Code!</p>
+        </div>
+      </div>
+      <div id="final-paper-overlay" class="hidden">
+        <div class="paper-container">
+          <p>Well, Happy New Year!!, <br> Hope this was interesting. <br> From your secret santa : Gunel</p>
+          <button id="close-final-paper">Close</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div id="overlay" class="hidden">
+    <div id="overlay-box">
+      <p id="overlay-text"></p>
+      <button id="overlay-btn">Close</button>
+    </div>
+  </div>
+
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
